@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Document Classifier</h1>
+        <form method="POST">
+            <label for="document_text">Enter a document to classify:</label><br>
+            <textarea id="document_text" name="document_text" rows="10" cols="50" placeholder="Type your document here..."></textarea><br>
+            <input type="submit" value="Classify">
+        </form>
+
+        {% if prediction %}
+            <div class="result">
+                <h2>Prediction:</h2>
+                <p>The document is classified as: <strong>{{ prediction }}</strong></p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

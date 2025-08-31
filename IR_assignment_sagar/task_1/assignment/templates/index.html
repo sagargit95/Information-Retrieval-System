@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coventry University Scholar Search</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; }
+        .search-form { display: flex; margin-bottom: 30px; }
+        .search-form input[type="text"] { flex-grow: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px 0 0 4px; font-size: 16px; }
+        .search-form button { padding: 10px 15px; background-color: #0056b3; color: white; border: none; border-radius: 0 4px 4px 0; cursor: pointer; font-size: 16px; }
+        .search-form button:hover { background-color: #004494; }
+        .results-summary { margin-bottom: 20px; color: #666; }
+        .result-item { border: 1px solid #eee; padding: 15px; margin-bottom: 15px; border-radius: 5px; background-color: #fdfdfd; }
+        .result-item h3 { margin-top: 0; color: #0056b3; font-size: 1.2em; }
+        .result-item a { text-decoration: none; color: #0056b3; }
+        .result-item a:hover { text-decoration: underline; }
+        .result-item p { margin: 5px 0; color: #555; }
+        .result-item .score { font-size: 0.9em; color: #888; text-align: right; }
+        .footer { text-align: center; margin-top: 30px; font-size: 0.8em; color: #aaa; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Coventry University Pure Portal Search</h1>
+
+        <form class="search-form" action="/search" method="get">
+            <input type="text" name="q" placeholder="Enter keywords (e.g., 'finance models', 'AI in economics')" value="{{ query }}">
+            <button type="submit">Search</button>
+        </form>
+
+        {% if query and results is not none %}
+            <div class="results-summary">
+                Showing {{ results|length }} results for "<strong>{{ query }}</strong>"
+            </div>
+
+            {% if results %}
+                {% for result in results %}
+                    <div class="result-item">
+                        <h3><a href="{{ result.publication_url }}" target="_blank">{{ result.title }}</a></h3>
+                        <p><strong>Authors:</strong> {{ result.authors_html }}</p>
+                        <p><strong>Year:</strong> {{ result.publication_year }}</p>
+                        <p class="score">Relevance Score: {{ "%.4f" | format(result.score) }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No publications found matching your query.</p>
+            {% endif %}
+        {% elif query %}
+             <p>No publications found matching your query.</p>
+        {% endif %}
+    </div>
+    <div class="footer">
+        Powered by Coventry University Scholar Search
+    </div>
+</body>
+</html>
